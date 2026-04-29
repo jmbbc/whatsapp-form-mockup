@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "Borang Penyertaan Komuniti",
+    "subtitle": "Sila isi maklumat dan tekan hantar untuk terus ke jemputan kumpulan WhatsApp.\nKomuniti :",
+    "submitButtonText": "Hantar dan Sertai Kumpulan",
+    "successMessage": "Maklumat berjaya dihantar. Mengalihkan ke kumpulan WhatsApp...",
+    "note": "Borang ini dijana secara dinamik. Anda boleh ubah medan melalui fail form-config.json.",
+    "manualLinkLabel": "Buka Jemputan Kumpulan WhatsApp",
+    "requiredFieldMessage": "Sila lengkapkan semua medan wajib.",
+    "invalidWhatsappMessage": "Sila masukkan nombor WhatsApp yang sah.",
+    "submitMode": "mock",
+    "appsScriptUrl": "",
+    "whatsappGroupLink": "https://chat.whatsapp.com/REPLACE_WITH_YOUR_INVITE_CODE",
+    "redirectDelayMs": 1300
+  },
+  "fields": [
+    {
+      "key": "fullName",
+      "label": "Nama Penuh",
+      "type": "text",
+      "placeholder": "Ali Ahmad",
+      "required": true,
+      "order": 1,
+      "autocomplete": "name"
+    },
+    {
+      "key": "waNumber",
+      "label": "Nombor WhatsApp",
+      "type": "tel",
+      "placeholder": "+60 12-345 6789",
+      "required": true,
+      "order": 2,
+      "autocomplete": "tel",
+      "inputmode": "tel",
+      "validationType": "whatsapp"
+    },
+    {
+      "key": "houseUnit",
+      "label": "Unit Rumah",
+      "type": "text",
+      "placeholder": "A-12-3",
+      "required": true,
+      "order": 3,
+      "autocomplete": "address-line2"
+    }
+  ]
+}

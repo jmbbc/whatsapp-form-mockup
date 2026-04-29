@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sertai Kumpulan WhatsApp</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap");
+
+    :root {
+      --theme-1: #eff7fa;
+      --theme-2: #a6c9d0;
+      --theme-3: #7acbc2;
+      --theme-4: #b4d6d4;
+      --theme-5: #e7f2f3;
+      --bg-paper: var(--theme-1);
+      --bg-soft: var(--theme-5);
+      --card: #ffffff;
+      --ink: #203039;
+      --muted: #5e7880;
+      --line: var(--theme-4);
+      --line-strong: var(--theme-2);
+      --brand: var(--theme-3);
+      --brand-2: var(--theme-2);
+      --warn: #b42318;
+      --ok: #2c7a72;
+      --warn-bg: #fef3f2;
+      --ok-bg: var(--theme-5);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: clamp(14px, 3vw, 28px);
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(160deg, var(--bg-paper) 0%, var(--theme-5) 56%, #f9fcfc 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(120deg, rgba(166, 201, 208, 0.24), rgba(122, 203, 194, 0) 40%),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0,
+          transparent 78px,
+          rgba(180, 214, 212, 0.3) 79px,
+          rgba(180, 214, 212, 0.3) 80px
+        );
+    }
+
+    .card {
+      width: min(760px, 100%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 18px 40px rgba(122, 203, 194, 0.16);
+      animation: card-in 560ms ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--theme-2) 0%, var(--theme-3) 52%, var(--theme-4) 100%);
+    }
+
+    .hero {
+      margin-bottom: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      margin: 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--theme-1);
+      border: 1px solid var(--line-strong);
+      color: #2b6971;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      font-weight: 800;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 64ch;
+      white-space: pre-line;
+    }
+
+    .journey {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .journey-chip {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--theme-1);
+      color: #4f6971;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .dynamic-fields {
+      display: grid;
+      gap: 13px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: field-in 460ms ease-out forwards;
+      animation-delay: calc(var(--field-index, 0) * 70ms);
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.01em;
+      color: #44616a;
+      text-transform: uppercase;
+    }
+
+    input,
+    textarea,
+    button,
+    select {
+      width: 100%;
+      font: inherit;
+      border-radius: 14px;
+    }
+
+    input,
+    textarea,
+    select {
+      border: 1px solid var(--line);
+      padding: 12px 13px;
+      background: #fcfefe;
+      color: inherit;
+      min-height: 50px;
+      font-size: 1rem;
+      transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    }
+
+    textarea {
+      min-height: 116px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--theme-3);
+      background: #ffffff;
+      outline: 2px solid var(--theme-5);
+      outline-offset: 1px;
+      box-shadow: 0 0 0 3px rgba(122, 203, 194, 0.22);
+    }
+
+    button {
+      border: 0;
+      padding: 13px 16px;
+      font-weight: 800;
+      color: #1e3a3f;
+      cursor: pointer;
+      background: linear-gradient(130deg, var(--brand) 0%, #8bd4cc 56%, var(--brand-2) 100%);
+      transition: transform 170ms ease, box-shadow 170ms ease, filter 170ms ease;
+      min-height: 54px;
+      touch-action: manipulation;
+      letter-spacing: 0.01em;
+    }
+
+    button:hover {
+      transform: translateY(-1.5px);
+      filter: saturate(1.05);
+      box-shadow: 0 10px 22px rgba(122, 203, 194, 0.32);
+    }
+
+    button:disabled {
+      opacity: 0.74;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+      filter: none;
+    }
+
+    .status {
+      margin-top: 12px;
+      min-height: 0;
+      display: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.error {
+      color: var(--warn);
+      background: var(--warn-bg);
+      border-color: #fecdca;
+    }
+
+    .status.ok {
+      color: var(--ok);
+      background: var(--ok-bg);
+      border-color: var(--line-strong);
+    }
+
+    .manual-link {
+      display: none;
+      margin-top: 10px;
+      color: #2f6d75;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      width: fit-content;
+    }
+
+    .hp {
+      display: none;
+    }
+
+    .small {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    @keyframes card-in {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes field-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        place-items: start center;
+        padding: 14px 12px calc(20px + env(safe-area-inset-bottom));
+      }
+
+      .card {
+        width: 100%;
+        margin-top: 8px;
+        border-radius: 16px;
+        padding: 18px 14px 20px;
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
+      }
+
+      h1 {
+        font-size: 1.46rem;
+      }
+
+      .sub {
+        font-size: 0.95rem;
+      }
+
+      .journey-chip {
+        flex: 1 1 calc(50% - 8px);
+        text-align: center;
+      }
+
+      label {
+        font-size: 0.9rem;
+      }
+
+      input,
+      textarea,
+      select,
+      button {
+        font-size: 16px;
+      }
+
+      button {
+        min-height: 54px;
+      }
+
+      .status {
+        font-size: 0.92rem;
+      }
+
+      .small {
+        margin-top: 12px;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      h1 {
+        font-size: 1.32rem;
+      }
+
+      .card {
+        padding: 16px 11px 18px;
+      }
+
+      .journey-chip {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="hero">
+      <p class="eyebrow">Portal Pendaftaran</p>
+      <h1 id="form-title">Borang Penyertaan Komuniti</h1>
+      <p id="form-subtitle" class="sub">Sila isi maklumat dan tekan hantar untuk terus ke jemputan kumpulan WhatsApp.</p>
+      <div class="journey" aria-hidden="true">
+        <span class="journey-chip">1. Isi Maklumat</span>
+        <span class="journey-chip">2. Hantar Borang</span>
+        <span class="journey-chip">3. Sertai WhatsApp</span>
+      </div>
+    </header>
+
+    <form id="join-form" novalidate>
+      <div id="dynamic-fields" class="dynamic-fields"></div>
+
+      <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <button id="submit-btn" type="submit">Hantar</button>
+    </form>
+
+    <p id="status" class="status" aria-live="polite"></p>
+    <a id="manual-link" class="manual-link" href="#" target="_blank" rel="noopener">Buka Jemputan Kumpulan WhatsApp</a>
+
+    <p id="form-note" class="small">Borang ini dijana secara dinamik. Anda boleh ubah medan melalui fail form-config.json.</p>
+  </main>
+
+  <script>
+    const FALLBACK_CONFIG = {
+      meta: {
+        title: "Borang Penyertaan Komuniti",
+        subtitle: "Sila isi maklumat dan tekan hantar untuk terus ke jemputan kumpulan WhatsApp.\nKomuniti :",
+        submitButtonText: "Hantar dan Sertai Kumpulan",
+        successMessage: "Maklumat berjaya dihantar. Mengalihkan ke kumpulan WhatsApp...",
+        note: "Borang ini dijana secara dinamik. Anda boleh ubah medan melalui fail form-config.json.",
+        manualLinkLabel: "Buka Jemputan Kumpulan WhatsApp",
+        requiredFieldMessage: "Sila lengkapkan semua medan wajib.",
+        invalidWhatsappMessage: "Sila masukkan nombor WhatsApp yang sah.",
+        submitMode: "mock",
+        appsScriptUrl: "",
+        whatsappGroupLink: "https://chat.whatsapp.com/REPLACE_WITH_YOUR_INVITE_CODE",
+        redirectDelayMs: 1300
+      },
+      fields: [
+        {
+          key: "fullName",
+          label: "Nama Penuh",
+          type: "text",
+          placeholder: "Ali Ahmad",
+          required: true,
+          order: 1,
+          autocomplete: "name"
+        },
+        {
+          key: "waNumber",
+          label: "Nombor WhatsApp",
+          type: "tel",
+          placeholder: "+60 12-345 6789",
+          required: true,
+          order: 2,
+          autocomplete: "tel",
+          inputmode: "tel",
+          validationType: "whatsapp"
+        },
+        {
+          key: "houseUnit",
+          label: "Unit Rumah",
+          type: "text",
+          placeholder: "A-12-3",
+          required: true,
+          order: 3,
+          autocomplete: "address-line2"
+        }
+      ]
+    };
+
+    const form = document.getElementById("join-form");
+    const fieldsContainer = document.getElementById("dynamic-fields");
+    const submitBtn = document.getElementById("submit-btn");
+    const statusEl = document.getElementById("status");
+    const manualLink = document.getElementById("manual-link");
+    const titleEl = document.getElementById("form-title");
+    const subtitleEl = document.getElementById("form-subtitle");
+    const noteEl = document.getElementById("form-note");
+
+    let appConfig = FALLBACK_CONFIG;
+    let activeFields = [];
+    let originalButtonLabel = submitBtn.textContent;
+
+    init();
+
+    async function init() {
+      appConfig = await loadConfig();
+      applyMetaConfig(appConfig.meta);
+      renderFields(appConfig.fields);
+      bindSubmitHandler();
+    }
+
+    async function loadConfig() {
+      try {
+        const response = await fetch("form-config.json", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error("Config not reachable");
+        }
+
+        const rawConfig = await response.json();
+        return normalizeConfig(rawConfig);
+      } catch (error) {
+        showStatus("Gagal baca form-config.json. Menggunakan konfigurasi lalai.", "error");
+        return normalizeConfig(FALLBACK_CONFIG);
+      }
+    }
+
+    function normalizeConfig(rawConfig) {
+      const safeConfig = rawConfig && typeof rawConfig === "object" ? rawConfig : {};
+      const normalizedMeta = normalizeMeta(safeConfig.meta);
+      const normalizedFields = normalizeFields(safeConfig.fields);
+
+      return {
+        meta: normalizedMeta,
+        fields: normalizedFields.length ? normalizedFields : FALLBACK_CONFIG.fields
+      };
+    }
+
+    function normalizeMeta(meta) {
+      const defaults = FALLBACK_CONFIG.meta;
+      const safeMeta = meta && typeof meta === "object" ? meta : {};
+
+      return {
+        title: safeMeta.title || defaults.title,
+        subtitle: safeMeta.subtitle || defaults.subtitle,
+        submitButtonText: safeMeta.submitButtonText || defaults.submitButtonText,
+        successMessage: safeMeta.successMessage || defaults.successMessage,
+        note: safeMeta.note || defaults.note,
+        manualLinkLabel: safeMeta.manualLinkLabel || defaults.manualLinkLabel,
+        requiredFieldMessage: safeMeta.requiredFieldMessage || defaults.requiredFieldMessage,
+        invalidWhatsappMessage: safeMeta.invalidWhatsappMessage || defaults.invalidWhatsappMessage,
+        submitMode: (safeMeta.submitMode || defaults.submitMode).toLowerCase(),
+        appsScriptUrl: safeMeta.appsScriptUrl || defaults.appsScriptUrl,
+        whatsappGroupLink: safeMeta.whatsappGroupLink || defaults.whatsappGroupLink,
+        redirectDelayMs: Number(safeMeta.redirectDelayMs || defaults.redirectDelayMs)
+      };
+    }
+
+    function normalizeFields(fields) {
+      if (!Array.isArray(fields)) {
+        return [];
+      }
+
+      const allowedTypes = {
+        text: true,
+        tel: true,
+        email: true,
+        number: true,
+        date: true,
+        textarea: true,
+        select: true
+      };
+
+      const normalized = [];
+
+      for (let i = 0; i < fields.length; i += 1) {
+        const field = fields[i];
+        if (!field || typeof field !== "object") {
+          continue;
+        }
+
+        const key = String(field.key || "").trim();
+        const label = String(field.label || "").trim();
+        if (!key || !label) {
+          continue;
+        }
+
+        const type = String(field.type || "text").toLowerCase();
+        normalized.push({
+          key,
+          label,
+          type: allowedTypes[type] ? type : "text",
+          placeholder: String(field.placeholder || ""),
+          required: Boolean(field.required),
+          active: field.active !== false,
+          order: Number(field.order || i + 1),
+          autocomplete: String(field.autocomplete || ""),
+          inputmode: String(field.inputmode || ""),
+          maxLength: Number(field.maxLength || 0),
+          pattern: String(field.pattern || ""),
+          validationType: String(field.validationType || "").toLowerCase(),
+          errorMessage: String(field.errorMessage || ""),
+          options: Array.isArray(field.options) ? field.options : []
+        });
+      }
+
+      normalized.sort(function (a, b) {
+        return a.order - b.order;
+      });
+
+      return normalized;
+    }
+
+    function applyMetaConfig(meta) {
+      titleEl.textContent = meta.title;
+      subtitleEl.textContent = meta.subtitle;
+      noteEl.textContent = meta.note;
+      document.title = meta.title || "Sertai Kumpulan WhatsApp";
+
+      submitBtn.textContent = meta.submitButtonText;
+      originalButtonLabel = meta.submitButtonText;
+
+      manualLink.textContent = meta.manualLinkLabel;
+      manualLink.href = meta.whatsappGroupLink || "#";
+    }
+
+    function renderFields(fields) {
+      fieldsContainer.innerHTML = "";
+      activeFields = [];
+
+      const usedKeys = {};
+
+      for (let i = 0; i < fields.length; i += 1) {
+        const field = fields[i];
+        if (!field.active || usedKeys[field.key]) {
+          continue;
+        }
+
+        const controlId = "field-" + field.key;
+        const wrapper = document.createElement("div");
+        wrapper.className = "field";
+        wrapper.style.setProperty("--field-index", String(activeFields.length));
+
+        const label = document.createElement("label");
+        label.setAttribute("for", controlId);
+        label.textContent = field.label;
+
+        const control = buildControl(field, controlId);
+        wrapper.appendChild(label);
+        wrapper.appendChild(control);
+        fieldsContainer.appendChild(wrapper);
+
+        activeFields.push({
+          key: field.key,
+          label: field.label,
+          required: field.required,
+          pattern: field.pattern,
+          validationType: field.validationType,
+          errorMessage: field.errorMessage,
+          control
+        });
+
+        usedKeys[field.key] = true;
+      }
+
+      if (!activeFields.length) {
+        showStatus("Tiada medan aktif dalam konfigurasi borang.", "error");
+      }
+    }
+
+    function buildControl(field, controlId) {
+      let control;
+
+      if (field.type === "textarea") {
+        control = document.createElement("textarea");
+        control.rows = 4;
+      } else if (field.type === "select") {
+        control = document.createElement("select");
+        const firstOption = document.createElement("option");
+        firstOption.value = "";
+        firstOption.textContent = field.placeholder || "Pilih satu";
+        control.appendChild(firstOption);
+
+        for (let i = 0; i < field.options.length; i += 1) {
+          const optionData = field.options[i];
+          const option = document.createElement("option");
+
+          if (typeof optionData === "string") {
+            option.value = optionData;
+            option.textContent = optionData;
+          } else if (optionData && typeof optionData === "object") {
+            option.value = String(optionData.value || optionData.label || "");
+            option.textContent = String(optionData.label || optionData.value || "");
+          }
+
+          if (option.value) {
+            control.appendChild(option);
+          }
+        }
+      } else {
+        control = document.createElement("input");
+        control.type = field.type;
+      }
+
+      control.id = controlId;
+      control.name = field.key;
+      control.required = field.required;
+
+      if (field.placeholder && field.type !== "select") {
+        control.placeholder = field.placeholder;
+      }
+
+      if (field.autocomplete) {
+        control.autocomplete = field.autocomplete;
+      }
+
+      if (field.inputmode && control.tagName === "INPUT") {
+        control.setAttribute("inputmode", field.inputmode);
+      }
+
+      if (field.maxLength > 0) {
+        control.maxLength = field.maxLength;
+      }
+
+      if (field.pattern && control.tagName === "INPUT") {
+        control.pattern = field.pattern;
+      }
+
+      return control;
+    }
+
+    function getFieldValue(field) {
+      return String(field.control.value || "").trim();
+    }
+
+    function validateFields() {
+      for (let i = 0; i < activeFields.length; i += 1) {
+        const field = activeFields[i];
+        const value = getFieldValue(field);
+
+        if (field.required && !value) {
+          return appConfig.meta.requiredFieldMessage;
+        }
+
+        if (value && field.validationType === "whatsapp") {
+          const waDigits = value.replace(/[^\d+]/g, "");
+          if (waDigits.length < 8) {
+            return field.errorMessage || appConfig.meta.invalidWhatsappMessage;
+          }
+        }
+
+        if (value && field.pattern) {
+          try {
+            const regex = new RegExp(field.pattern);
+            if (!regex.test(value)) {
+              return field.errorMessage || (field.label + " tidak sah.");
+            }
+          } catch (error) {
+            return "Corak validasi tidak sah dalam konfigurasi borang.";
+          }
+        }
+      }
+
+      return "";
+    }
+
+    function collectPayload() {
+      const payload = {};
+      for (let i = 0; i < activeFields.length; i += 1) {
+        const field = activeFields[i];
+        payload[field.key] = getFieldValue(field);
+      }
+      return payload;
+    }
+
+    function showStatus(message, type) {
+      statusEl.textContent = message;
+      statusEl.classList.remove("ok", "error", "show");
+      if (!message) {
+        return;
+      }
+
+      statusEl.classList.add("show");
+      if (type) {
+        statusEl.classList.add(type);
+      }
+    }
+
+    function setSubmitState(isLoading) {
+      submitBtn.disabled = isLoading;
+      submitBtn.textContent = isLoading ? "Menghantar..." : originalButtonLabel;
+    }
+
+    function shouldUseAppsScript(meta) {
+      return meta.submitMode === "apps-script"
+        && meta.appsScriptUrl
+        && !meta.appsScriptUrl.includes("REPLACE_WITH_YOUR_DEPLOYMENT_ID");
+    }
+
+    async function saveToAppsScript(endpoint, formPayload, companyValue) {
+      const payload = new URLSearchParams();
+      payload.append("action", "create");
+      payload.append("company", companyValue || "");
+
+      const keys = Object.keys(formPayload);
+      for (let i = 0; i < keys.length; i += 1) {
+        const key = keys[i];
+        payload.append(key, formPayload[key]);
+      }
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        body: payload
+      });
+
+      const data = await response.json();
+      if (!data.ok) {
+        throw new Error(data.error || "Gagal simpan data. Sila cuba lagi.");
+      }
+    }
+
+    function bindSubmitHandler() {
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const validationMessage = validateFields();
+        if (validationMessage) {
+          showStatus(validationMessage, "error");
+          return;
+        }
+
+        const formPayload = collectPayload();
+        const companyValue = String(form.elements.company.value || "").trim();
+        const meta = appConfig.meta;
+        const whatsappLink = String(meta.whatsappGroupLink || "").trim();
+        const redirectDelayMs = Number.isFinite(meta.redirectDelayMs) && meta.redirectDelayMs > 0
+          ? meta.redirectDelayMs
+          : 1300;
+
+        if (!whatsappLink || whatsappLink.includes("REPLACE_WITH_YOUR_INVITE_CODE")) {
+          showStatus("Sila isi whatsappGroupLink dalam form-config.json.", "error");
+          return;
+        }
+
+        setSubmitState(true);
+        manualLink.style.display = "none";
+
+        let isSuccess = false;
+
+        try {
+          if (shouldUseAppsScript(meta)) {
+            showStatus("Sedang menyimpan data ke Google Sheets...", "ok");
+            await saveToAppsScript(meta.appsScriptUrl, formPayload, companyValue);
+          }
+
+          isSuccess = true;
+          submitBtn.textContent = "Berjaya";
+          showStatus(meta.successMessage, "ok");
+          manualLink.style.display = "inline-block";
+
+          setTimeout(function () {
+            window.location.href = whatsappLink;
+          }, redirectDelayMs);
+        } catch (error) {
+          showStatus(error.message || "Ralat sambungan. Sila cuba semula.", "error");
+        } finally {
+          if (!isSuccess) {
+            setSubmitState(false);
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
